@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI TaskFlow | Enterprise Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="gradient-sphere shape-1"></div>
+        <div class="gradient-sphere shape-2"></div>
+        <div class="gradient-sphere shape-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-layout" class="login-overlay">
+        <div class="glass-panel login-card">
+            <div class="brand" style="justify-content: center; margin-bottom: 1.5rem;">
+                <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h2 style="font-size: 1.8rem; margin: 0;">TaskFlow.ai</h2>
+            </div>
+            <h3 style="text-align: center; margin-bottom: 0.5rem;">Welcome Back</h3>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">Please log in with your Gmail account to access your enterprise workspace.</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="name@gmail.com" required>
+                </div>
+                <div class="input-group" style="margin-top: -10px;">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary login-btn" id="login-btn">
+                    <i class="fa-brands fa-google"></i> Continue with Gmail
+                </button>
+            </form>
+
+            <div id="login-spinner" class="login-spinner" style="display: none;">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Verifying Google Credentials...
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App Layout -->
+    <div id="app-layout" class="layout" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h2>TaskFlow.ai</h2>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-target="view-dashboard"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+                <a href="#" class="nav-item" data-target="view-tasks"><i class="fa-solid fa-list-check"></i> My Tasks</a>
+                <a href="#" class="nav-item" data-target="view-analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a href="#" class="nav-item" data-target="view-team"><i class="fa-solid fa-users"></i> Team</a>
+                <div class="nav-divider"></div>
+                <a href="#" class="nav-item" data-target="view-settings"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="#" class="nav-item" id="logout-btn" style="color: var(--color-red); margin-top: auto;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</a>
+            </nav>
+
+            <div class="pro-banner">
+                <div class="banner-content">
+                    <i class="fa-solid fa-bolt text-yellow"></i>
+                    <h4>Pro Active</h4>
+                    <p>Agent limits unlocked</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-box glass-panel">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search tasks, projects, or use AI commands (/)...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div style="position: relative;">
+                        <button class="icon-btn glass-panel" id="notification-btn"><i class="fa-regular fa-bell"></i><span class="badge" id="notification-badge">3</span></button>
+                        <!-- Notification Dropdown -->
+                        <div id="notification-dropdown" class="glass-panel" style="display: none; position: absolute; right: 0; top: 50px; width: 320px; border-radius: 12px; padding: 1rem; z-index: 50; flex-direction: column; gap: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.8);">
+                            <h3 style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 5px; font-size:1rem;">Notifications</h3>
+                            <div class="notif-item" id="notif-1" style="display:flex; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">
+                                <div style="width:8px; height:8px; border-radius:50%; background:var(--primary); margin-top:5px; margin-right:12px; flex-shrink: 0;"></div>
+                                <div>
+                                    <p style="font-size:0.9rem; line-height:1.3; margin-bottom:3px;"><strong>AppGenius</strong> completed task: Setup Database schema</p>
+                                    <span style="font-size:0.75rem; color:var(--text-muted)">2 mins ago</span>
+                                </div>
+                            </div>
+                            <div class="notif-item" id="notif-2" style="display:flex; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">
+                                <div style="width:8px; height:8px; border-radius:50%; background:var(--primary); margin-top:5px; margin-right:12px; flex-shrink: 0;"></div>
+                                <div>
+                                    <p style="font-size:0.9rem; line-height:1.3; margin-bottom:3px;"><strong>Admin</strong> assigned you a high priority task.</p>
+                                    <span style="font-size:0.75rem; color:var(--text-muted)">1 hr ago</span>
+                                </div>
+                            </div>
+                            <div class="notif-item" id="notif-3" style="display:flex;">
+                                 <div style="width:8px; height:8px; border-radius:50%; background:var(--color-yellow); margin-top:5px; margin-right:12px; flex-shrink: 0;"></div>
+                                 <div>
+                                     <p style="font-size:0.9rem; line-height:1.3; margin-bottom:3px;">Agent memory usage at 80%</p>
+                                     <span style="font-size:0.75rem; color:var(--text-muted)">3 hrs ago</span>
+                                 </div>
+                            </div>
+                            <button id="clear-notifications" style="background:none; border:none; color:var(--text-muted); cursor:pointer; margin-top:8px; font-weight:600; padding:5px; transition:color 0.2s;">Clear All</button>
+                        </div>
+                    </div>
+                    <div class="user-profile glass-panel">
+                        <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" id="profile-avatar" alt="User">
+                        <span id="profile-name">Guest</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Workspace Views -->
+            <div class="workspace">
+                
+                <!-- Dashboard View -->
+                <div id="view-dashboard" class="view-panel active">
+                    <div class="workspace-header">
+                        <div>
+                            <h1>Engineering Sprint</h1>
+                            <p class="subtitle">Last updated by AI Agent 2 mins ago</p>
+                        </div>
+                        <div class="header-actions">
+                            <div class="avatar-group">
+                                <img src="https://ui-avatars.com/api/?name=S+T&background=ec4899&color=fff" alt="User">
+                                <img src="https://ui-avatars.com/api/?name=A+I&background=10b981&color=fff" alt="User">
+                                <div class="avatar-more">+4</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon blue"><i class="fa-solid fa-clipboard-list"></i></div>
+                            <div class="metric-info">
+                                <h3>Total Tasks</h3>
+                                <h2 id="metric-total">0</h2>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon yellow"><i class="fa-solid fa-spinner"></i></div>
+                            <div class="metric-info">
+                                <h3>In Progress</h3>
+                                <h2 id="metric-progress">0</h2>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon green"><i class="fa-solid fa-check-double"></i></div>
+                            <div class="metric-info">
+                                <h3>Completed</h3>
+                                <h2 id="metric-done">0</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Form -->
+                    <div class="task-input-section glass-panel">
+                        <form id="task-form">
+                            <input type="text" id="task-input" placeholder="Type a task name and press Enter..." autocomplete="off" required>
+                            <select id="task-priority" class="priority-select">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                            <button type="submit" class="btn-primary">Add Task</button>
+                        </form>
+                    </div>
+
+                    <!-- Kanban Board -->
+                    <section class="board-layout">
+                        <div class="column glass-panel">
+                            <div class="column-header">
+                                <div class="status-indicator dot-blue"></div>
+                                <h2>To Do <span class="count" id="todo-count">0</span></h2>
+                                <button class="btn-icon-small"><i class="fa-solid fa-ellipsis"></i></button>
+                            </div>
+                            <div class="task-list" id="todo-list" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+                        <div class="column glass-panel">
+                            <div class="column-header">
+                                <div class="status-indicator dot-yellow"></div>
+                                <h2>In Progress <span class="count" id="progress-count">0</span></h2>
+                                <button class="btn-icon-small"><i class="fa-solid fa-ellipsis"></i></button>
+                            </div>
+                            <div class="task-list" id="progress-list" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+                        <div class="column glass-panel">
+                            <div class="column-header">
+                                <div class="status-indicator dot-green"></div>
+                                <h2>Done <span class="count" id="done-count">0</span></h2>
+                                <button class="btn-icon-small"><i class="fa-solid fa-ellipsis"></i></button>
+                            </div>
+                            <div class="task-list" id="done-list" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- My Tasks View -->
+                <div id="view-tasks" class="view-panel" style="display: none;">
+                    <div class="workspace-header">
+                        <div>
+                            <h1>My Personal Tasks</h1>
+                            <p class="subtitle">Tasks assigned directly to you</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel" style="padding: 2rem; border-radius: 12px; text-align: center; color: var(--text-muted); min-height: 400px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem;">
+                        <i class="fa-solid fa-box-open" style="font-size: 3rem; color: var(--primary);"></i>
+                        <h2 style="color: white;">Inbox Zero!</h2>
+                        <p>You have no personal tasks assigned to you right now. Great job!</p>
+                    </div>
+                </div>
+
+                <!-- Analytics View -->
+                <div id="view-analytics" class="view-panel" style="display: none;">
+                    <div class="workspace-header">
+                        <div>
+                            <h1>Project Analytics</h1>
+                            <p class="subtitle">Data intelligence generated by AppGenius</p>
+                        </div>
+                    </div>
+                    <div class="metrics-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div class="glass-panel" style="height: 300px; padding: 2rem; border-radius: 12px; display:flex; flex-direction:column;">
+                            <h3 style="margin-bottom: 1rem;">Task Completion Velocity</h3>
+                            <div style="flex:1; border-bottom: 1px solid rgba(255,255,255,0.1); border-left: 1px solid rgba(255,255,255,0.1); position:relative; overflow:hidden;">
+                                <div style="position:absolute; bottom:0; padding:1rem; color:var(--primary); font-family:var(--font-heading); font-size:2rem; width:100%; text-align:center;">+42% Efficiency</div>
+                                <div style="width: 100%; height: 50%; border-top: 2px dashed var(--primary); transform: translateY(50%);"></div>
+                            </div>
+                        </div>
+                        <div class="glass-panel" style="height: 300px; padding: 2rem; border-radius: 12px;">
+                            <h3 style="margin-bottom: 1rem;">Agent Health</h3>
+                            <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+                                <li style="display:flex; justify-content:space-between;"><span>Memory Usage</span><span class="text-yellow">80%</span></li>
+                                <li style="display:flex; justify-content:space-between;"><span>Token Overhead</span><span style="color:var(--color-green);">Optimal</span></li>
+                                <li style="display:flex; justify-content:space-between;"><span>Uptime</span><span>99.9%</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team View -->
+                <div id="view-team" class="view-panel" style="display: none;">
+                    <div class="workspace-header">
+                        <div>
+                            <h1>Team Directory</h1>
+                            <p class="subtitle">Manage user permissions and roles</p>
+                        </div>
+                        <button class="btn-primary"><i class="fa-solid fa-user-plus"></i> Invite User</button>
+                    </div>
+                    <div class="glass-panel" style="padding: 1rem; border-radius: 12px;">
+                        <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <th style="padding: 1rem;">Member</th>
+                                    <th style="padding: 1rem;">Role</th>
+                                    <th style="padding: 1rem;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; display:flex; align-items:center; gap: 10px;"><img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" style="width:30px; height:30px; border-radius:50%;"> Admin User</td>
+                                    <td style="padding: 1rem;">Owner</td>
+                                    <td style="padding: 1rem;"><span style="color:var(--color-green);"><i class="fa-solid fa-circle" style="font-size:8px;"></i> Online</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 1rem; display:flex; align-items:center; gap: 10px;"><img src="https://ui-avatars.com/api/?name=App+Genius&background=f59e0b&color=fff" style="width:30px; height:30px; border-radius:50%;"> AppGenius Agent</td>
+                                    <td style="padding: 1rem;">AI Manager</td>
+                                    <td style="padding: 1rem;"><span style="color:var(--color-green);"><i class="fa-solid fa-circle" style="font-size:8px;"></i> Executing</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div id="view-settings" class="view-panel" style="display: none;">
+                    <div class="workspace-header">
+                        <div>
+                            <h1>Project Settings</h1>
+                            <p class="subtitle">Platform configuration and API keys</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel" style="padding: 2rem; border-radius: 12px;">
+                        <h3 style="margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom:10px;">General Configuration</h3>
+                        <div style="display:flex; flex-direction:column; gap:1rem; max-width: 500px;">
+                            <label>Project Name
+                                <input type="text" value="Engineering Sprint" style="width:100%; padding:0.8rem; border-radius:6px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); color:white; margin-top:5px; outline:none;">
+                            </label>
+                            <label>Agent API Key
+                                <input type="password" value="sk-xxxxxxxxxxxxxxxxxxxxxxxx" style="width:100%; padding:0.8rem; border-radius:6px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); color:white; margin-top:5px; outline:none;">
+                            </label>
+                            <button class="btn-primary" style="align-self: flex-start; margin-top:1rem;">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals and Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
